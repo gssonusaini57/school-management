@@ -14,6 +14,11 @@ import { deviceName, loadRemember, peekAuthNotice, saveAuth, saveRemember, useAu
 import type { LoginResponse } from "@/types/api";
 import crestUrl from "../../../packages/design-system/brand/crest-mark.png";
 
+// The school's public website. The login page names the school and links back to
+// it so nobody (people or Google Safe Browsing) mistakes this sign-in form for an
+// imitation of some other site: kisschool.in was flagged "deceptive" in Dec 2026.
+const SCHOOL_WEBSITE = "https://kisschool.in/";
+
 export default function Login() {
   const { t } = useTranslation();
   const nav = useNavigate();
@@ -77,7 +82,7 @@ export default function Login() {
       </div>
       <Card className="w-full max-w-md p-8">
         <div className="text-center mb-6">
-          <img src={crestUrl} alt="" width="80" height="64" className="h-16 w-auto mx-auto mb-3" />
+          <img src={crestUrl} alt={t("portal.login.crestAlt")} width="80" height="64" className="h-16 w-auto mx-auto mb-3" />
           <h1 className="font-display text-heading-md text-deep-indigo">{t("common.schoolNameShort")}</h1>
           <p className="crest-caps text-khalsa-blue mt-1">{t("common.lockup")}</p>
           <p className="text-sm text-muted-foreground mt-2">{t("portal.login.signIn")}</p>
@@ -127,7 +132,13 @@ export default function Login() {
             {busy ? t("portal.login.submittingLabel") : t("portal.login.submit")}
           </Button>
         </form>
-        <p className="mt-6 text-caption text-muted-foreground text-center">{t("portal.login.footer")}</p>
+        <div className="mt-6 border-t pt-4 text-center space-y-1.5">
+          <p className="text-caption text-muted-foreground">{t("portal.login.staffOnly")}</p>
+          <a href={SCHOOL_WEBSITE} className="text-sm font-medium text-khalsa-blue hover:underline">
+            {t("portal.login.websiteLink")} →
+          </a>
+        </div>
+        <p className="mt-4 text-caption text-muted-foreground text-center">{t("portal.login.footer")}</p>
       </Card>
     </div>
   );

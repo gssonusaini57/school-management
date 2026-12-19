@@ -73,7 +73,7 @@
     "login": {
       "signIn": "Sign in",
       "identifier": "Email or phone",
-      "identifierPlaceholder": "e.g. admin@kis.com or your phone number",
+      "identifierPlaceholder": "Your email or phone number",
       "password": "Password",
       "rememberMe": "Remember me on this device",
       "submit": "Sign in",
@@ -82,7 +82,10 @@
       "mustChangePassword": "You're using a temporary password. Please change it from your profile.",
       "forgotLink": "Forgot password?",
       "footer": "Need help signing in? Contact the office at +91 93563-31762.",
-      "rememberHint": "Stay signed in on this browser for 30 days"
+      "rememberHint": "Stay signed in on this browser for 30 days",
+      "staffOnly": "Staff portal of Khalsa International Senior Secondary School, Jalalabad (Patiala), for the school's own teachers and office staff.",
+      "websiteLink": "Parents and visitors: go to the school website",
+      "crestAlt": "Khalsa International school crest"
     },
     "auth": {
       "signedOut": "Your session ended. Please sign in again.",

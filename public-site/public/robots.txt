@@ -1,0 +1,7 @@
+# kisschool.in: Khalsa International Senior Secondary School
+# The public website (/en/, /pa/) may be crawled. The staff portal (/admin/)
+# stays crawlable only so its noindex tag is seen; the API and app downloads
+# are not pages.
+User-agent: *
+Disallow: /api/
+Disallow: /downloads/
